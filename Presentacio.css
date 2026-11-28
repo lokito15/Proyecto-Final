@@ -1,0 +1,382 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+body {
+    background: #07152e;
+}
+
+/* BARRA DE NAVEGACIÓN */
+
+.navbar {
+    width: 100%;
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    text-decoration: none;
+    color: #102d5c;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #1684ed;
+    font-size: 30px;
+    vertical-align: middle;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263750;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #1684ed;
+}
+
+.btn-nav {
+    text-decoration: none;
+    background: #1684ed;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-nav:hover {
+    background: #075db6;
+    transform: translateY(-3px);
+}
+
+/* PANTALLA PRINCIPAL */
+
+main {
+    width: 100%;
+    height: calc(100dvh - 85px);
+}
+
+.hero {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 50px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 80% 20%, #164b87 0%, transparent 35%),
+        linear-gradient(120deg, #07152e, #102d5c 60%, #07549b);
+}
+
+/* TEXTO */
+
+.hero-texto {
+    flex: 1;
+    max-width: 600px;
+    color: white;
+    animation: aparecer 1s ease;
+}
+
+.subtitulo {
+    display: inline-block;
+    color: #55c4ff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero-texto h1 {
+    font-size: clamp(42px, 5.5vw, 75px);
+    line-height: 1.12;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero-texto h1 span {
+    display: block;
+    color: #48b9ff;
+}
+
+.hero-texto p {
+    max-width: 520px;
+    color: #d4e4f8;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+/* BOTONES */
+
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn-principal,
+.btn-secundario {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 27px;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-principal {
+    background: #1684ed;
+    color: white;
+    box-shadow: 0 8px 25px #1684ed55;
+}
+
+.btn-principal:hover {
+    background: #40b5ff;
+    transform: translateY(-5px);
+}
+
+.btn-secundario {
+    color: white;
+    border: 1px solid #ffffff80;
+}
+
+.btn-secundario:hover {
+    background: white;
+    color: #102d5c;
+}
+
+/* IMAGEN */
+
+.hero-imagen {
+    flex: 1;
+    max-width: 540px;
+    position: relative;
+    animation: flotar 5s ease-in-out infinite;
+}
+
+.hero-imagen img {
+    display: block;
+    width: 100%;
+    height: min(65vh, 470px);
+    object-fit: cover;
+    border-radius: 25px;
+    border: 5px solid #ffffff30;
+    box-shadow: 0 25px 60px #00000055;
+    transition: 0.5s;
+}
+
+.hero-imagen img:hover {
+    transform: scale(1.03);
+}
+
+/* SÍMBOLOS MATEMÁTICOS */
+
+.figura {
+    position: absolute;
+    z-index: 2;
+    color: #ffffff;
+    font-weight: 800;
+    text-shadow: 0 5px 20px #00000055;
+    animation: girar 6s ease-in-out infinite;
+}
+
+.figura-uno {
+    top: -35px;
+    left: -35px;
+    font-size: 65px;
+    color: #55c4ff;
+}
+
+.figura-dos {
+    bottom: -35px;
+    right: -25px;
+    font-size: 65px;
+    color: #ffcb65;
+}
+
+.figura-tres {
+    top: 35%;
+    right: -50px;
+    font-size: 55px;
+    color: #55c4ff;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes girar {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 4%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 40px 5%;
+        gap: 30px;
+    }
+
+    .hero-texto h1 {
+        font-size: 48px;
+    }
+
+    .hero-imagen img {
+        height: 350px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+    html, body {
+        overflow: auto;
+    }
+
+    .navbar {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .btn-nav {
+        padding: 9px 17px;
+        font-size: 12px;
+    }
+
+    main {
+        height: auto;
+        min-height: calc(100dvh - 75px);
+    }
+
+    .hero {
+        min-height: calc(100dvh - 75px);
+        height: auto;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 55px 7%;
+        gap: 50px;
+    }
+
+    .hero-texto {
+        width: 100%;
+    }
+
+    .subtitulo {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .hero-texto h1 {
+        font-size: clamp(38px, 10vw, 55px);
+    }
+
+    .hero-texto p {
+        font-size: 14px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .botones {
+        justify-content: center;
+    }
+
+    .hero-imagen {
+        width: 85%;
+        max-width: 420px;
+    }
+
+    .hero-imagen img {
+        height: 260px;
+    }
+
+    .figura-uno {
+        font-size: 45px;
+    }
+
+    .figura-dos {
+        font-size: 45px;
+    }
+}

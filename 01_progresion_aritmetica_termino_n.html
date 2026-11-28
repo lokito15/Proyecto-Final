@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 01 | Progresión Aritmética</title>
+    <link rel="stylesheet" href="ejercicio 01.css">
+</head>
+
+<body>
+
+<main class="contenedor">
+
+    <header class="encabezado">
+        <div class="logo">∑</div>
+        <span class="etiqueta">UNIVERSIDAD CONTINENTAL</span>
+        <h1>Progresión Aritmética</h1>
+        <p>Matemática Discreta 1 · Ejercicio 01</p>
+    </header>
+
+    <section class="tarjeta">
+
+        <a class="ejercicio-link" href="ejercicio.html">
+            <span class="numero">←</span>
+            <span>
+                <strong>Volver al menú</strong>
+                <small>Regresar a los ejercicios</small>
+            </span>
+            <span class="flecha">→</span>
+        </a>
+
+        <h2>Fórmula matemática</h2>
+
+        <div class="formula">
+            aₙ = a₁ + (n − 1) × d
+        </div>
+
+        <h2>Resuelve el ejercicio</h2>
+
+        <p>
+            Ingresa el primer término, la diferencia y el número
+            de posición para calcular el término n-ésimo.
+        </p>
+
+        <div class="reglas">
+            <strong>Reglas de ingreso:</strong>
+            <ul>
+                <li>Primer término (a₁): acepta negativos y decimales.</li>
+                <li>Diferencia (d): acepta negativos y decimales.</li>
+                <li>Posición (n): solamente acepta enteros positivos.</li>
+            </ul>
+        </div>
+
+        <label for="a1">Primer término (a₁):</label>
+        <input type="number" id="a1" value="5" step="any"
+               placeholder="Ejemplo: -2.5">
+
+        <label for="d">Diferencia (d):</label>
+        <input type="number" id="d" value="3" step="any"
+               placeholder="Ejemplo: -1.5">
+
+        <label for="n">Número de posición (n):</label>
+        <input type="number" id="n" value="7" min="1" step="1"
+               placeholder="Ejemplo: 5">
+
+        <div id="notificacion" class="notificacion"
+             role="alert" aria-live="assertive"></div>
+
+        <div class="botones">
+            <button class="comprobar" type="button" onclick="calcular()">
+                Calcular resultado
+            </button>
+
+            <button class="ver" type="button" onclick="verProcedimiento()">
+                Ver procedimiento
+            </button>
+        </div>
+
+        <div id="resultado" class="mensaje" aria-live="polite"></div>
+
+        <h2>Comprueba tu respuesta</h2>
+
+        <label for="respuesta">Escribe tu respuesta:</label>
+        <input type="number" id="respuesta" step="any"
+               placeholder="Escribe el resultado">
+
+        <button class="comprobar" type="button"
+                onclick="comprobarRespuesta()">
+            Comprobar respuesta
+        </button>
+
+        <div id="mensaje" class="mensaje" aria-live="polite"></div>
+
+        <div id="procedimiento" class="procedimiento" hidden>
+            <h2>Solución paso a paso</h2>
+            <div id="pasos"></div>
+        </div>
+
+    </section>
+
+    <footer class="pie">
+        © 2026 Matemática Discreta 1 | Universidad Continental
+    </footer>
+
+</main>
+
+<script>
+"use strict";
+
+let respuestaCorrecta = null;
+
+const a1Input = document.getElementById("a1");
+const dInput = document.getElementById("d");
+const nInput = document.getElementById("n");
+const respuestaInput = document.getElementById("respuesta");
+
+const notificacion = document.getElementById("notificacion");
+const resultado = document.getElementById("resultado");
+const mensaje = document.getElementById("mensaje");
+const procedimiento = document.getElementById("procedimiento");
+
+// Mostrar notificaciones
+function mostrarError(texto) {
+    notificacion.className = "notificacion error";
+    notificacion.textContent = "⚠️ " + texto;
+}
+
+function mostrarExito(texto) {
+    notificacion.className = "notificacion exito";
+    notificacion.textContent = "✓ " + texto;
+}
+
+function limpiarNotificacion() {
+    notificacion.className = "notificacion";
+    notificacion.textContent = "";
+}
+
+// VALIDAR TODOS LOS CAMPOS
+function obtenerDatos() {
+
+    const a1Texto = a1Input.value.trim();
+    const dTexto = dInput.value.trim();
+    const nTexto = nInput.value.trim();
+
+    if (a1Texto === "" || dTexto === "" || nTexto === "") {
+        throw new Error("Debes completar todos los campos.");
+    }
+
+    const a1 = Number(a1Texto);
+    const d = Number(dTexto);
+    const n = Number(nTexto);
+
+    // a1 acepta negativos y decimales
+    if (!Number.isFinite(a1)) {
+        throw new Error("El primer término (a₁) debe ser un número válido.");
+    }
+
+    // d acepta negativos y decimales
+    if (!Number.isFinite(d)) {
+        throw new Error("La diferencia (d) debe ser un número válido.");
+    }
+
+    // n NO acepta negativos, cero ni decimales
+    if (!Number.isSafeInteger(n) || n < 1) {
+        throw new Error(
+            "Error en n: la posición debe ser un entero positivo (1, 2, 3...). No se permiten negativos, cero ni decimales."
+        );
+    }
+
+    return { a1, d, n };
+}
+
+// VALIDACIÓN EN TIEMPO REAL
+function validarEnVivo() {
+
+    respuestaCorrecta = null;
+    resultado.textContent = "";
+    mensaje.textContent = "";
+    procedimiento.hidden = true;
+    limpiarNotificacion();
+
+    const nTexto = nInput.value.trim();
+
+    if (nTexto !== "") {
+        const n = Number(nTexto);
+
+        if (!Number.isSafeInteger(n) || n < 1) {
+            mostrarError(
+                "El campo n solamente permite números enteros positivos: 1, 2, 3..."
+            );
+            return;
+        }
+    }
+
+    const a1Texto = a1Input.value.trim();
+    const dTexto = dInput.value.trim();
+
+    if (a1Texto !== "" && !Number.isFinite(Number(a1Texto))) {
+        mostrarError("Ingresa un número válido en el primer término.");
+        return;
+    }
+
+    if (dTexto !== "" && !Number.isFinite(Number(dTexto))) {
+        mostrarError("Ingresa un número válido en la diferencia.");
+        return;
+    }
+}
+
+// CALCULAR RESULTADO
+function calcular() {
+
+    try {
+
+        const { a1, d, n } = obtenerDatos();
+
+        const an = a1 + (n - 1) * d;
+
+        if (!Number.isFinite(an)) {
+            throw new Error("El resultado es demasiado grande.");
+        }
+
+        respuestaCorrecta = an;
+
+        resultado.className = "mensaje ok";
+        resultado.textContent = `Resultado: a${n} = ${an}`;
+
+        mensaje.textContent = "";
+        procedimiento.hidden = true;
+
+        mostrarExito("Los datos cumplen todas las reglas.");
+
+    } catch (error) {
+
+        respuestaCorrecta = null;
+
+        resultado.className = "mensaje error";
+        resultado.textContent = error.message;
+
+        procedimiento.hidden = true;
+        mostrarError(error.message);
+    }
+}
+
+// COMPROBAR RESPUESTA DEL ESTUDIANTE
+function comprobarRespuesta() {
+
+    if (respuestaCorrecta === null) {
+        calcular();
+
+        if (respuestaCorrecta === null) return;
+    }
+
+    const texto = respuestaInput.value.trim();
+
+    if (texto === "") {
+        mensaje.className = "mensaje error";
+        mensaje.textContent = "Escribe tu respuesta antes de comprobar.";
+        return;
+    }
+
+    const valor = Number(texto);
+
+    if (!Number.isFinite(valor)) {
+        mensaje.className = "mensaje error";
+        mensaje.textContent = "Ingresa una respuesta numérica válida.";
+        return;
+    }
+
+    const tolerancia =
+        1e-9 * Math.max(1, Math.abs(respuestaCorrecta));
+
+    if (Math.abs(valor - respuestaCorrecta) <= tolerancia) {
+
+        mensaje.className = "mensaje ok";
+        mensaje.textContent =
+            "¡Excelente! Tu respuesta es correcta.";
+
+    } else {
+
+        mensaje.className = "mensaje error";
+        mensaje.textContent =
+            "Respuesta incorrecta. Inténtalo nuevamente.";
+    }
+}
+
+// MOSTRAR PROCEDIMIENTO
+function verProcedimiento() {
+
+    try {
+
+        const { a1, d, n } = obtenerDatos();
+
+        const multiplicacion = (n - 1) * d;
+        const an = a1 + multiplicacion;
+
+        if (!Number.isFinite(an) ||
+            !Number.isFinite(multiplicacion)) {
+            throw new Error("El resultado es demasiado grande.");
+        }
+
+        respuestaCorrecta = an;
+
+        resultado.className = "mensaje ok";
+        resultado.textContent = `Resultado: a${n} = ${an}`;
+
+        mensaje.textContent = "";
+        respuestaInput.value = "";
+
+        // Construcción segura de los pasos
+        const pasos = document.getElementById("pasos");
+        pasos.replaceChildren();
+
+        const contenido = [
+            ["Datos", `a₁ = ${a1}, d = ${d}, n = ${n}`],
+            ["Paso 1: Aplicamos la fórmula",
+                "aₙ = a₁ + (n − 1) × d"],
+            ["Paso 2: Reemplazamos los valores",
+                `a${n} = ${a1} + (${n} − 1) × (${d})`],
+            ["Paso 3: Resolvemos el paréntesis",
+                `a${n} = ${a1} + (${n - 1}) × (${d})`],
+            ["Paso 4: Realizamos la multiplicación",
+                `a${n} = ${a1} + (${multiplicacion})`],
+            ["Paso 5: Obtenemos el resultado final",
+                `a${n} = ${an}`]
+        ];
+
+        contenido.forEach(([titulo, operacion], indice) => {
+
+            const parrafo = document.createElement("p");
+            const negrita = document.createElement("strong");
+
+            negrita.textContent = titulo + ": ";
+            parrafo.appendChild(negrita);
+            parrafo.appendChild(document.createTextNode(operacion));
+
+            pasos.appendChild(parrafo);
+        });
+
+        procedimiento.hidden = false;
+
+        mostrarExito("Procedimiento generado correctamente.");
+
+    } catch (error) {
+
+        respuestaCorrecta = null;
+
+        resultado.className = "mensaje error";
+        resultado.textContent = error.message;
+
+        procedimiento.hidden = true;
+        mostrarError(error.message);
+    }
+}
+
+// VALIDAR AUTOMÁTICAMENTE AL MODIFICAR LOS DATOS
+[a1Input, dInput, nInput].forEach(campo => {
+    campo.addEventListener("input", validarEnVivo);
+});
+
+// COMPROBAR CON ENTER
+respuestaInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        comprobarRespuesta();
+    }
+});
+</script>
+
+</body>
+</html>
